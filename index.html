@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b20">
+<meta name="description" content="NEXUS RP - La community italiana dedicata al Roleplay su Emergency Hamburg, Roblox. Vivi l'inverno, crea la tua storia.">
+<title>NEXUS RP | Emergency Hamburg • Speciale Natale</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#090713;
+  --panel:#151025;
+  --panel2:#1c1530;
+  --pink:#b56cff;
+  --purple:#7654ff;
+  --cyan:#9eeaff;
+  --orange:#f3c86a;
+  --white:#fff;
+  --muted:#aaa3bd;
+  --line:rgba(255,255,255,.1);
+  --gradient:linear-gradient(110deg,#c76bff,#7c72ff,#9eeaff);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+  background:var(--bg);color:var(--white);
+  font-family:Montserrat,sans-serif;overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;
+  background:
+  radial-gradient(ellipse at 15% 15%,rgba(144,64,255,.13),transparent 38%),
+  radial-gradient(ellipse at 85% 45%,rgba(255,54,145,.10),transparent 40%),
+  radial-gradient(ellipse at 50% 100%,rgba(42,177,255,.08),transparent 45%);
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+::selection{background:var(--pink);color:white}
+.container{width:min(1180px,90%);margin:auto}
+.section{padding:110px 0;position:relative}
+.section-tag{
+  color:var(--cyan);font-size:11px;font-weight:800;
+  letter-spacing:4px;text-transform:uppercase;margin-bottom:15px;
+}
+.section-title{
+  font-family:"Barlow Condensed",sans-serif;
+  font-size:clamp(42px,6vw,76px);font-weight:900;
+  text-transform:uppercase;line-height:.95;
+}
+.section-title span{
+  background:var(--gradient);background-clip:text;
+  -webkit-background-clip:text;color:transparent;
+}
+.section-desc{color:var(--muted);line-height:1.8;max-width:650px;margin-top:18px;font-size:14px}
+.gradient-text{
+  background:var(--gradient);background-clip:text;
+  -webkit-background-clip:text;color:transparent;
+}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:15px 24px;border-radius:5px;font-size:11px;
+  font-weight:900;letter-spacing:1.5px;text-transform:uppercase;
+  border:1px solid transparent;transition:.3s;cursor:pointer;
+}
+.btn-primary{background:var(--gradient);color:white;box-shadow:0 0 25px #a0449b40}
+.btn-primary:hover{transform:translateY(-4px);box-shadow:0 0 35px #e34eae70}
+.btn-outline{border-color:#ffffff35;background:#ffffff08}
+.btn-outline:hover{border-color:var(--cyan);color:var(--cyan);transform:translateY(-3px)}
+/* NAVBAR */
+header{
+  position:fixed;top:0;left:0;width:100%;z-index:1000;
+  background:rgba(9,7,19,.78);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);transition:.3s;
+}
+.nav{
+  height:78px;display:flex;align-items:center;justify-content:space-between;
+}
+.logo{display:flex;align-items:center;gap:12px;font-family:"Barlow Condensed";font-weight:900;font-size:28px;letter-spacing:2px}
+.logo-mark{
+  width:37px;height:37px;display:grid;place-items:center;
+  border:2px solid var(--pink);transform:rotate(45deg);
+  box-shadow:0 0 15px #ff3d9a55;
+}
+.logo-mark span{transform:rotate(-45deg);font-size:20px;color:var(--cyan)}
+.nav-links{display:flex;gap:27px;align-items:center}
+.nav-links a{font-size:10px;font-weight:800;letter-spacing:1.2px;color:#c6bfd4;transition:.25s}
+.nav-links a:hover{color:var(--pink)}
+.nav-join{padding:12px 17px;font-size:10px}
+.menu-toggle{display:none;background:none;border:0;color:white;font-size:27px;cursor:pointer}
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;position:relative;
+  overflow:hidden;padding:130px 0 90px;
+  background:
+  linear-gradient(90deg,rgba(9,7,19,.96) 0%,rgba(9,7,19,.72) 48%,rgba(9,7,19,.2) 100%),
+  linear-gradient(0deg,#090713 0%,transparent 40%),
+  url("https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/6/c/1/9/6c190afdec5541cff4dfcf228bc7bf69adadf0af.jpeg") center/cover;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(120deg,transparent 40%,#ff3d9a0b 60%,#45e7ff0a);
+}
+.hero-content{position:relative;z-index:2;max-width:760px;animation:heroIn 1.1s ease both}
+@keyframes heroIn{from{opacity:0;transform:translateY(45px)}to{opacity:1;transform:translateY(0)}}
+.hero-kicker{
+  display:flex;align-items:center;gap:12px;color:var(--cyan);
+  font-size:11px;letter-spacing:4px;font-weight:900;margin-bottom:25px;
+}
+.hero-kicker::before{content:"";width:40px;height:2px;background:var(--pink);box-shadow:0 0 12px var(--pink)}
+.hero h1{
+  font-family:"Barlow Condensed",sans-serif;font-weight:900;
+  font-size:clamp(75px,13vw,160px);line-height:.76;letter-spacing:-3px;
+  text-transform:uppercase;text-shadow:0 8px 40px #0008;
+}
+.hero h1 .second{display:block;color:transparent;-webkit-text-stroke:2px white;margin-top:15px}
+.hero h1 .third{display:block;color:var(--pink);text-shadow:0 0 35px #ff3d9a70;margin-top:15px}
+.hero p{max-width:540px;color:#d0c9da;font-size:14px;line-height:1.9;margin:32px 0}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+.hero-bottom{
+  position:absolute;bottom:35px;left:5%;right:5%;z-index:3;
+  display:flex;justify-content:space-between;align-items:center;
+  color:#ffffff9c;font-size:9px;letter-spacing:2px;font-weight:800;
+}
+.scroll-line{display:flex;align-items:center;gap:12px}
+.scroll-line::before{content:"";height:1px;width:45px;background:var(--pink)}
+.floating-star{
+  position:absolute;right:13%;top:30%;font-size:100px;color:#ff8fc5;
+  opacity:.7;text-shadow:0 0 35px var(--pink);
+  animation:float 5s ease-in-out infinite;z-index:1;
+}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-25px) rotate(15deg)}}
+/* STATS */
+.stats{position:relative;z-index:4;margin-top:-1px;background:#100c1c;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.stat{text-align:center;padding:30px 15px;border-right:1px solid var(--line)}
+.stat:last-child{border:0}
+.stat strong{font-family:"Barlow Condensed";font-size:32px;color:var(--cyan);display:block}
+.stat span{font-size:9px;letter-spacing:2px;color:var(--muted);font-weight:800}
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:65px;align-items:center}
+.about-art{
+  min-height:440px;position:relative;overflow:hidden;border:1px solid #ffffff20;
+  background:linear-gradient(145deg,#3b1c52aa,#0e1930aa),
+  url("https://tr.rbxcdn.com/180DAY-337aa5dd5774ba3326e8beb1c300599a/768/432/Image/Webp/noFilter") center/cover;
+}
+.about-art::before{content:"N";position:absolute;font-family:"Barlow Condensed";font-size:400px;font-weight:900;color:#ffffff0b;right:-20px;bottom:-120px}
+.art-label{position:absolute;left:25px;bottom:25px;border-left:3px solid var(--pink);padding-left:15px}
+.art-label strong{font-family:"Barlow Condensed";font-size:30px;display:block}
+.art-label span{font-size:9px;color:var(--cyan);letter-spacing:3px}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.point{background:var(--panel);padding:17px;border:1px solid var(--line);transition:.3s}
+.point:hover{border-color:var(--pink);transform:translateY(-5px)}
+.point b{display:block;font-family:"Barlow Condensed";font-size:20px;margin-bottom:6px}
+.point small{color:var(--muted);font-size:10px;line-height:1.6}
+/* DEPARTMENTS */
+.departments{background:linear-gradient(180deg,transparent,#130d21 50%,transparent)}
+.dept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:45px}
+.dept{
+  position:relative;min-height:290px;padding:30px;overflow:hidden;
+  background:linear-gradient(145deg,#211735,#100d1d);
+  border:1px solid var(--line);transition:.35s;
+}
+.dept:hover{transform:translateY(-9px);border-color:var(--dept-color);box-shadow:0 15px 45px #0005}
+.dept::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-75px;bottom:-90px;background:var(--dept-color);filter:blur(80px);opacity:.2}
+.dept-icon{font-size:35px;margin-bottom:30px}
+.dept h3{font-family:"Barlow Condensed";font-size:34px;text-transform:uppercase;margin-bottom:10px}
+.dept p{font-size:11px;line-height:1.8;color:var(--muted)}
+.dept small{display:inline-block;margin-top:20px;color:var(--dept-color);font-size:9px;letter-spacing:2px;font-weight:900}
+/* NEWS */
+.news-section{background:#100c1b}
+.news-head{display:flex;justify-content:space-between;gap:20px;align-items:end;flex-wrap:wrap}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.news-card{background:var(--panel);border:1px solid var(--line);overflow:hidden;transition:.3s;min-height:220px}
+.news-card:hover{transform:translateY(-6px);border-color:var(--purple)}
+.news-card-top{height:7px;background:var(--gradient)}
+.news-card-content{padding:23px}
+.news-meta{font-size:9px;color:var(--cyan);letter-spacing:2px;font-weight:900;margin-bottom:14px}
+.news-card h3{font-family:"Barlow Condensed";font-size:25px;line-height:1.15;margin-bottom:12px}
+.news-card p{font-size:11px;color:var(--muted);line-height:1.7}
+.news-card a{display:inline-block;margin-top:18px;font-size:10px;font-weight:900;color:var(--pink)}
+.news-status{font-size:10px;color:var(--muted);margin-top:20px;line-height:1.7}
+.news-loading{padding:30px;background:var(--panel);border:1px solid var(--line);color:var(--muted);font-size:12px}
+.spinner{display:inline-block;width:13px;height:13px;border:2px solid #ffffff30;border-top-color:var(--pink);border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:9px}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* RULES */
+.rules-section{background:linear-gradient(180deg,#100c1b,#0a0813)}
+.rules-intro{display:flex;justify-content:space-between;gap:25px;align-items:end;flex-wrap:wrap}
+.rules-tabs{display:flex;gap:10px;margin:35px 0 22px;flex-wrap:wrap}
+.rule-tab{
+  border:1px solid var(--line);background:#ffffff08;color:#c9c1d4;
+  padding:13px 20px;font-size:10px;font-weight:900;letter-spacing:1px;
+  cursor:pointer;transition:.25s;text-transform:uppercase;
+}
+.rule-tab.active,.rule-tab:hover{background:var(--gradient);border-color:transparent;color:white}
+.rules-warning{padding:17px 20px;border-left:3px solid var(--orange);background:#ff9b5510;color:#d6c5b6;font-size:11px;line-height:1.8;margin-bottom:25px}
+.rule-group{margin-bottom:14px;border:1px solid var(--line);background:#151020}
+.rule-group summary{
+  list-style:none;cursor:pointer;padding:19px 22px;display:flex;
+  align-items:center;justify-content:space-between;gap:15px;
+  font-family:"Barlow Condensed";font-size:24px;text-transform:uppercase;
+}
+.rule-group summary::-webkit-details-marker{display:none}
+.rule-group summary::after{content:"+";font-family:Montserrat;font-size:22px;color:var(--pink)}
+.rule-group[open] summary::after{content:"−"}
+.rule-group summary:hover{color:var(--cyan)}
+.rule-list{padding:0 24px 22px;display:grid;gap:12px}
+.rule-item{display:grid;grid-template-columns:35px 1fr;gap:12px;padding-top:12px;border-top:1px solid #ffffff0c}
+.rule-number{font-family:"Barlow Condensed";font-size:22px;color:var(--pink)}
+.rule-item b{font-size:12px;display:block;margin-bottom:5px}
+.rule-item p{font-size:11px;color:var(--muted);line-height:1.8}
+.rules-foot{font-size:10px;color:var(--muted);margin-top:20px;line-height:1.8}
+/* JOIN */
+.join-box{
+  padding:65px 35px;text-align:center;position:relative;overflow:hidden;
+  border:1px solid #ffffff20;
+  background:radial-gradient(ellipse at 50% 120%,#9b42a755,transparent 60%),#151022;
+}
+.join-box::before,.join-box::after{
+  content:"";position:absolute;width:250px;height:250px;border:1px solid #ff3d9a30;
+  border-radius:50%;top:-160px;left:calc(50% - 125px);
+}
+.join-box::after{width:350px;height:350px;left:calc(50% - 175px);top:-210px}
+.join-box>*{position:relative;z-index:2}
+.join-box h2{font-family:"Barlow Condensed";font-size:clamp(42px,7vw,75px);text-transform:uppercase;margin-bottom:15px}
+.join-box p{color:var(--muted);font-size:12px;line-height:1.8;margin:0 auto 25px;max-width:550px}
+.join-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+/* CONTACT + FOOTER */
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:35px}
+.contact-card{padding:25px;background:var(--panel);border:1px solid var(--line);transition:.3s}
+.contact-card:hover{border-color:var(--cyan);transform:translateY(-5px)}
+.contact-card span{font-size:25px}
+.contact-card h3{font-family:"Barlow Condensed";font-size:24px;margin:12px 0 5px}
+.contact-card p{font-size:10px;color:var(--muted);margin-bottom:15px}
+.contact-card a{font-size:10px;color:var(--pink);font-weight:900}
+footer{padding:35px 0;border-top:1px solid var(--line);background:#080610}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer-copy{font-size:9px;color:var(--muted);line-height:1.8}
+.footer-links{display:flex;gap:18px;font-size:9px;color:var(--muted)}
+.footer-links a:hover{color:var(--pink)}
+/* REVEAL + EFFECTS */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.cursor-glow{
+  position:fixed;width:260px;height:260px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#b84aff0c,transparent 70%);z-index:-1;
+  transform:translate(-50%,-50%);
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+/* MOBILE */
+@media(max-width:900px){
+  .nav-links{
+    display:none;position:absolute;top:78px;left:0;width:100%;
+    background:#100c1c;padding:25px 5%;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:flex-start;gap:22px;
+  }
+  .nav-links.open{display:flex}
+  .menu-toggle{display:block}
+  .nav-join{display:none}
+  .about-grid{grid-template-columns:1fr;gap:35px}
+  .about-art{min-height:320px}
+  .dept-grid,.news-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .section{padding:80px 0}
+  .hero{min-height:850px;background-position:60% center}
+  .hero h1{font-size:clamp(67px,19vw,105px)}
+  .hero-bottom{font-size:8px}
+  .floating-star{right:7%;top:22%;font-size:60px}
+  .stats-grid{grid-template-columns:1fr}
+  .stat{border-right:0;border-bottom:1px solid var(--line);padding:18px}
+  .stat:last-child{border:0}
+  .dept-grid,.news-grid,.contact-grid{grid-template-columns:1fr}
+  .about-points{grid-template-columns:1fr 1fr}
+  .join-box{padding:55px 20px}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+}
+
+/* NEXUS RP — allestimento natalizio */
+.brand-logo{width:168px;height:65px;object-fit:contain;display:block;filter:drop-shadow(0 0 15px #a76bff66)}
+.footer-logo{width:190px;height:85px;object-position:left center}
+.hero{background-image:linear-gradient(90deg,rgba(7,8,22,.95) 0%,rgba(7,8,22,.72) 48%,rgba(7,8,22,.25) 100%),linear-gradient(0deg,#090713 0%,transparent 42%),url("https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/6/c/1/9/6c190afdec5541cff4dfcf228bc7bf69adadf0af.jpeg")!important}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;background:radial-gradient(circle at 80% 18%,#d6f5ff55,transparent 23%),linear-gradient(135deg,transparent 55%,#a56aff20)}
+.hero-kicker{color:#d8c4ff}.hero h1 .third{color:#b98cff;text-shadow:0 0 35px #a36cff90}
+.dept{overflow:hidden;position:relative}.dept-photo{height:170px;margin:-28px -28px 22px;background-position:center;background-size:cover;position:relative}.dept-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#151025,transparent 70%)}
+.winter-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:55px}.winter-gallery img{width:100%;height:230px;object-fit:cover;border:1px solid #ffffff25;border-radius:8px;box-shadow:0 15px 40px #0007;transition:transform .45s,filter .45s}.winter-gallery img:hover{transform:translateY(-8px) scale(1.02);filter:saturate(1.15)}
+.news-card-top{height:190px;background-position:center;background-size:cover}.news-card{overflow:hidden}.news-card-content{padding:25px}.news-card-content h3{margin:12px 0}.news-card-content p{color:var(--muted);font-size:13px;line-height:1.75;min-height:70px}.news-card-content a{display:inline-block;margin-top:16px;color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:1.4px}
+#snowfall{position:fixed;inset:0;pointer-events:none;z-index:1200;overflow:hidden}.snowflake{position:absolute;top:-30px;color:#e8f7ff;text-shadow:0 0 8px #bdeaff;animation:snowFall linear infinite;user-select:none}@keyframes snowFall{to{transform:translate3d(35px,110vh,0) rotate(260deg)}}
+body:after{content:"";position:fixed;top:0;left:0;right:0;height:3px;z-index:1100;background:linear-gradient(90deg,#8b5cff,#d8f6ff,#e9c36b,#8b5cff);box-shadow:0 0 18px #9b72ff88}
+header{background:rgba(8,7,20,.86)}.section-tag{color:#c9a9ff}.btn-primary{box-shadow:0 0 25px #9b5cff55}.btn-primary:hover{box-shadow:0 0 38px #c4a0ff88}
+.rules-warning{border-color:#b9a2ff55;background:linear-gradient(120deg,#7c55aa22,#a7eaff0b)}
+@media(max-width:700px){.brand-logo{width:135px;height:56px}.winter-gallery{grid-template-columns:1fr}.winter-gallery img{height:210px}.dept-photo{height:155px}}
+
+</style>
+</head>
+
+<body>
+<div id="snowfall" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<header>
+  <div class="container nav">
+    <a href="#home" class="logo">
+      <img class="brand-logo" src="assets/nexus-logo.webp" alt="Logo NEXUS RP">
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">HOME</a>
+      <a href="#citta">LA CITTÀ</a>
+      <a href="#dipartimenti">RUOLI</a>
+      <a href="#regolamento">REGOLAMENTI</a>
+      <a href="#news">NEWS</a>
+      <a href="#entra">ENTRA</a>
+    </nav>
+    <a class="btn btn-primary nav-join" href="https://discord.gg/Z63Qre2XV2" target="_blank" rel="noopener">UNISCITI A NOI ↗</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Apri menu">☰</button>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-kicker">✦ SPECIALE NATALE • NEXUS RP ✦</div>
+      <h1>VIVI LA CITTÀ.<span class="second">SCRIVI</span><span class="third">LA TUA STORIA.</span></h1>
+      <p>
+        Le luci di Natale illuminano le strade di Emergency Hamburg. Unisciti alla community italiana NEXUS RP, scegli il tuo ruolo, vivi interventi ed avventure insieme agli altri giocatori.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://www.roblox.com/share?v=v2&code=5ihdm3h6imjqev" target="_blank" rel="noopener">GIOCA SU ROBLOX ↗</a>
+        <a class="btn btn-outline" href="https://discord.gg/Z63Qre2XV2" target="_blank" rel="noopener">DISCORD UFFICIALE</a>
+      </div>
+    </div>
+  </div>
+  <div class="floating-star">✦</div>
+  <div class="hero-bottom">
+    <span>NEXUS RP • EMERGENCY HAMBURG • SPECIALE NATALE</span>
+    <span class="scroll-line">SCOPRI LA CITTÀ</span>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="container stats-grid">
+    <div class="stat"><strong>IL TUO RUOLO</strong><span>POLIZIA • SOCCORSO • CIVILI</span></div>
+    <div class="stat"><strong>LA TUA CITTÀ</strong><span>EMERGENCY HAMBURG</span></div>
+    <div class="stat"><strong>LA TUA AVVENTURA</strong><span>GIOCA INSIEME A NEXUS</span></div>
+  </div>
+</div>
+
+<section class="section" id="citta">
+  <div class="container about-grid">
+    <div class="about-art reveal">
+      <div class="art-label">
+        <strong>NEXUS RP</strong>
+        <span>CONNECT • LIVE • PLAY</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-tag">01 / BENVENUTO IN NEXUS RP</div>
+      <h2 class="section-title">NON È SOLO<br><span>UN GIOCO.</span></h2>
+      <p class="section-desc">
+        NEXUS RP è una community italiana che si ritrova su Emergency Hamburg, l’esperienza Roblox ambientata in una grande città ricca di attività. Organizza pattugliamenti, interventi di soccorso, incendi, lavori e scene di vita quotidiana: ogni sessione può diventare una nuova storia.
+      </p>
+      <div class="about-points">
+        <div class="point"><b>✦ REALISMO</b><small>Dai coerenza alle scene e rispetta gli altri giocatori.</small></div>
+        <div class="point"><b>✦ COMMUNITY</b><small>Conosci la community e gioca in squadra.</small></div>
+        <div class="point"><b>✦ LIBERTÀ</b><small>Scegli tra i ruoli disponibili nel gioco.</small></div>
+        <div class="point"><b>✦ AVVENTURA</b><small>Eventi, interventi e nuove avventure.</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section departments" id="dipartimenti">
+  <div class="container">
+    <div class="reveal"><div class="section-tag">02 / SCEGLI COME VIVERE LA CITTÀ</div>
+      <h2 class="section-title">OGNI RUOLO HA <span>UNA MISSIONE.</span></h2>
+      <p class="section-desc">Su Emergency Hamburg puoi entrare nei servizi di emergenza, lavorare o vivere la città da cittadino. I ruoli e le attività dipendono dalle possibilità effettivamente presenti nel gioco.</p>
+    </div>
+    <div class="dept-grid">
+      <article class="dept reveal" style="--dept-color:#65aaff"><div class="dept-photo" style="background-image:url('https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/6/c/1/9/6c190afdec5541cff4dfcf228bc7bf69adadf0af.jpeg')"></div><div class="dept-icon">🚓</div><h3>POLIZIA</h3><p>Presidia le strade, gestisci gli interventi, svolgi controlli e collabora con le altre unità per mantenere l’ordine.</p><small>CONTROLLO • PATTUGLIA • SICUREZZA</small></article>
+      <article class="dept reveal" style="--dept-color:#ff6b78"><div class="dept-photo" style="background-image:url('https://static.beebom.com/wp-content/uploads/2024/05/Roblox-Emergency-Hamburg-cover.jpg')"></div><div class="dept-icon">🚑</div><h3>SOCCORSO SANITARIO</h3><p>Intervieni nelle emergenze, presta assistenza ai giocatori feriti e coordina i soccorsi con la squadra.</p><small>SOCCORSO • ASSISTENZA • SQUADRA</small></article>
+      <article class="dept reveal" style="--dept-color:#ffb34d"><div class="dept-photo" style="background-image:url('https://pbs.twimg.com/media/GjRj5XTWwAAMsY1.jpg')"></div><div class="dept-icon">🚒</div><h3>VIGILI DEL FUOCO</h3><p>Affronta incendi e situazioni di pericolo, mettendo al primo posto la sicurezza delle persone.</p><small>INCENDI • EMERGENZE • PROTEZIONE</small></article>
+      <article class="dept reveal" style="--dept-color:#a88bff"><div class="dept-photo" style="background-image:url('https://tr.rbxcdn.com/180DAY-337aa5dd5774ba3326e8beb1c300599a/768/432/Image/Webp/noFilter')"></div><div class="dept-icon">🔧</div><h3>MECCANICI E LAVORI</h3><p>Esplora le attività disponibili, assisti gli automobilisti e costruisci la tua routine in città.</p><small>OFFICINA • LAVORO • COLLABORAZIONE</small></article>
+    </div>
+    <div class="winter-gallery reveal"><img src="https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/6/c/1/9/6c190afdec5541cff4dfcf228bc7bf69adadf0af.jpeg" alt="Pattuglia in Emergency Hamburg sulla neve"><img src="https://pbs.twimg.com/media/GjRj5XTWwAAMsY1.jpg" alt="Intervento dei vigili del fuoco in Emergency Hamburg"><img src="https://tr.rbxcdn.com/180DAY-337aa5dd5774ba3326e8beb1c300599a/768/432/Image/Webp/noFilter" alt="Scena urbana di Emergency Hamburg"></div>
+  </div>
+</section>
+
+<section class="section rules-section" id="regolamento">
+<div class="container">
+ <div class="rules-intro reveal"><div><div class="section-tag">03 / LE REGOLE DELLA COMMUNITY</div><h2 class="section-title">GIOCHIAMO CON <span>RISPETTO.</span></h2><p class="section-desc">Due regolamenti completi e distinti: Discord e Roleplay su Emergency Hamburg. Leggili prima di partecipare alle attività NEXUS RP.</p></div></div>
+ <div class="rules-warning">❄️ <b>ATTENZIONE:</b> entrando nella community NEXUS RP accetti entrambi i regolamenti. Queste sono regole interne della community e non sostituiscono i Termini di Roblox, le regole di Discord o le regole ufficiali del gioco Emergency Hamburg. Lo staff valuta ogni caso sulla base della gravità, delle prove disponibili e di eventuali recidive.</div>
+ <details class="rule-group regulation-main" open><summary>📘 REGOLAMENTO DISCORD — 26 REGOLE</summary><div class="rule-list"><details class="rule-group"><summary>01. Rispetto e comportamento</summary><div class="rule-list"><div class="rule-item"><span class="rule-number">01</span><div><b>Rispetto reciproco</b><p>È obbligatorio mantenere un comportamento civile nei confronti di tutti gli utenti, indipendentemente dal ruolo o dall&#x27;esperienza.</p></div></div><div class="rule-item"><span class="rule-number">02</span><div><b>Insulti e provocazioni</b><p>Sono vietati insulti personali, minacce, molestie, discriminazioni, razzismo, omofobia e qualsiasi forma di intimidazione.</p></div></div><div class="rule-item"><span class="rule-number">03</span><div><b>Flame e litigi</b><p>Non sono ammessi litigi prolungati, provocazioni intenzionali o discussioni create per disturbare la community. Le controversie vanno gestite privatamente o tramite ticket.</p></div></div><div class="rule-item"><span class="rule-number">04</span><div><b>Contenuti inappropriati</b><p>Non pubblicare contenuti pornografici, violenti, illegali, discriminatori o comunque non adatti alla community.</p></div></div><div class="rule-item"><span class="rule-number">05</span><div><b>Spam e flood</b><p>È vietato inviare messaggi ripetuti, menzioni inutili, caratteri casuali, immagini o link in quantità eccessiva.</p></div></div></div></details><details class="rule-group"><summary>02. Chat, vocali e nickname</summary><div class="rule-list"><div class="rule-item"><span class="rule-number">06</span><div><b>Canali corretti</b><p>Ogni messaggio deve essere pubblicato nel canale appropriato. Evita di usare canali informativi per conversazioni generiche.</p></div></div><div class="rule-item"><span class="rule-number">07</span><div><b>Messaggi vocali</b><p>Nei canali vocali è vietato disturbare intenzionalmente, urlare ripetutamente, riprodurre audio molesti o utilizzare soundboard per infastidire gli altri.</p></div></div><div class="rule-item"><span class="rule-number">08</span><div><b>Microfono e audio</b><p>Utilizza un microfono comprensibile e mantieni un volume adeguato. Evita rumori continui e musica non richiesta.</p></div></div><div class="rule-item"><span class="rule-number">09</span><div><b>Nickname e avatar</b><p>Nickname, avatar e stato non devono contenere insulti, contenuti offensivi, impersonificazioni ingannevoli o riferimenti inappropriati.</p></div></div><div class="rule-item"><span class="rule-number">10</span><div><b>Lingua e comunicazione</b><p>Utilizza un linguaggio comprensibile e mantieni le conversazioni pertinenti al canale in cui ti trovi.</p></div></div></div></details><details class="rule-group"><summary>03. Sicurezza e privacy</summary><div class="rule-list"><div class="rule-item"><span class="rule-number">11</span><div><b>Privacy personale</b><p>È vietato divulgare dati personali propri o altrui senza consenso, inclusi indirizzi, numeri telefonici, documenti e informazioni private.</p></div></div><div class="rule-item"><span class="rule-number">12</span><div><b>Doxxing e minacce</b><p>La pubblicazione di informazioni private per intimidire o danneggiare qualcuno comporta provvedimenti severi e può essere segnalata alla piattaforma.</p></div></div><div class="rule-item"><span class="rule-number">13</span><div><b>Link sospetti</b><p>Non condividere link pericolosi, tentativi di phishing, file dannosi o inviti a servizi fraudolenti.</p></div></div><div class="rule-item"><span class="rule-number">14</span><div><b>Account e identità</b><p>Non impersonare membri dello staff, altri utenti o rappresentanti ufficiali della community.</p></div></div><div class="rule-item"><span class="rule-number">15</span><div><b>Truffe e raggiri</b><p>Sono vietati tentativi di truffa, furto di account, richieste ingannevoli di credenziali o promesse fraudolente.</p></div></div></div></details><details class="rule-group"><summary>04. Pubblicità e contenuti esterni</summary><div class="rule-list"><div class="rule-item"><span class="rule-number">16</span><div><b>Pubblicità non autorizzata</b><p>Non promuovere altri server Discord, community, servizi o attività senza autorizzazione dello staff.</p></div></div><div class="rule-item"><span class="rule-number">17</span><div><b>Messaggi privati promozionali</b><p>È vietato contattare ripetutamente gli utenti in privato per promuovere server, prodotti o servizi senza il loro consenso.</p></div></div><div class="rule-item"><span class="rule-number">18</span><div><b>Contenuti illegali</b><p>Non condividere materiale illegale, malware, cheat, strumenti di furto account o istruzioni per attività dannose.</p></div></div><div class="rule-item"><span class="rule-number">19</span><div><b>Copyright</b><p>Non condividere materiale protetto da copyright in violazione delle norme applicabili o senza averne il diritto.</p></div></div></div></details><details class="rule-group"><summary>05. Staff, ticket e sanzioni</summary><div class="rule-list"><div class="rule-item"><span class="rule-number">20</span><div><b>Rispetto dello staff</b><p>Le decisioni dello staff vanno rispettate. Se ritieni che una decisione sia errata, puoi chiedere una revisione in modo civile.</p></div></div><div class="rule-item"><span class="rule-number">21</span><div><b>Ticket</b><p>Apri un ticket solo per richieste reali. Spiega il problema con chiarezza e fornisci prove quando disponibili.</p></div></div><div class="rule-item"><span class="rule-number">22</span><div><b>Ticket falsi o ripetuti</b><p>Non aprire ticket per scherzo, non creare segnalazioni false e non riaprire continuamente richieste già risolte senza nuove informazioni.</p></div></div><div class="rule-item"><span class="rule-number">23</span><div><b>Segnalazioni</b><p>Le segnalazioni devono essere veritiere e accompagnate da prove quando possibile. È vietato manipolare o falsificare prove.</p></div></div><div class="rule-item"><span class="rule-number">24</span><div><b>Provvedimenti</b><p>In base alla gravità possono essere applicati richiamo, timeout, espulsione temporanea o ban. Recidiva e comportamento complessivo possono aggravare la sanzione.</p></div></div><div class="rule-item"><span class="rule-number">25</span><div><b>Elusione delle sanzioni</b><p>Non utilizzare account alternativi per aggirare timeout, espulsioni o ban. L&#x27;elusione può comportare ulteriori provvedimenti.</p></div></div><div class="rule-item"><span class="rule-number">26</span><div><b>Segnalazioni false contro lo staff</b><p>Non inventare accuse o manipolare conversazioni per danneggiare un membro dello staff. Le contestazioni in buona fede sono sempre consentite.</p></div></div></div></details></div><p class="rules-foot">Il regolamento Discord si applica a tutti i membri, inclusi staff e collaboratori. Le regole e i Termini di Discord restano sempre validi e prevalenti.</p></details>
+ <details class="rule-group regulation-main"><summary>🎮 REGOLAMENTO ROLEPLAY — 46 REGOLE</summary><div class="rule-list"><details class="rule-group"><summary>01. Principi fondamentali del Roleplay</summary><div class="rule-list"><div class="rule-item"><span class="rule-number">01</span><div><b>Rispetto reciproco</b><p>Ogni partecipante deve mantenere un comportamento corretto. Sono vietati insulti, minacce, molestie, discriminazioni e provocazioni personali.</p></div></div><div class="rule-item"><span class="rule-number">02</span><div><b>Interpretazione coerente</b><p>Interpreta il ruolo scelto in modo credibile e coerente con la situazione. Non agire deliberatamente per rovinare l’esperienza degli altri.</p></div></div><div class="rule-item"><span class="rule-number">03</span><div><b>IC e OOC</b><p>IC riguarda ciò che avviene nel gioco e nel personaggio; OOC riguarda il giocatore fuori dalla scena. Non usare informazioni OOC per ottenere vantaggi in gioco.</p></div></div><div class="rule-item"><span class="rule-number">04</span><div><b>Fair Play</b><p>L’obiettivo è creare situazioni coinvolgenti e condivise, non vincere a ogni costo. Accetta gli esiti delle scene e le conseguenze delle tue azioni.</p></div></div><div class="rule-item"><span class="rule-number">05</span><div><b>Buon senso</b><p>Anche quando una situazione non è descritta da una regola specifica, comportati in modo ragionevole e rispettoso.</p></div></div><div class="rule-item"><span class="rule-number">06</span><div><b>No FailRP</b><p>Sono vietati comportamenti assurdi, irrealistici o volutamente incompatibili con il ruolo e con la scena in corso.</p></div></div><div class="rule-item"><span class="rule-number">07</span><div><b>Metagaming</b><p>Non utilizzare chat esterne, dirette, messaggi privati o informazioni ricevute fuori dal gioco per localizzare giocatori o influenzare una scena.</p></div></div><div class="rule-item"><span class="rule-number">08</span><div><b>PowerGaming</b><p>Non forzare l’esito di una scena, non attribuirti capacità impossibili e lascia agli altri la possibilità di reagire.</p></div></div><div class="rule-item"><span class="rule-number">09</span><div><b>No RDM / aggressioni casuali</b><p>Non attaccare o eliminare altri giocatori senza un contesto e una motivazione di Roleplay coerenti.</p></div></div><div class="rule-item"><span class="rule-number">10</span><div><b>No VDM</b><p>Non utilizzare intenzionalmente un veicolo per investire, colpire o disturbare altri giocatori.</p></div></div><div class="rule-item"><span class="rule-number">11</span><div><b>FearRP e tutela del personaggio</b><p>Il personaggio deve reagire in modo credibile al pericolo. Non ignorare situazioni che, realisticamente, comporterebbero paura o cautela.</p></div></div></div></details><details class="rule-group"><summary>02. Scene, incidenti e comunicazione</summary><div class="rule-list"><div class="rule-item"><span class="rule-number">12</span><div><b>Rispetto delle scene</b><p>Non interrompere deliberatamente una scena già avviata. Attendi il momento opportuno prima di intervenire o unirti.</p></div></div><div class="rule-item"><span class="rule-number">13</span><div><b>Niente disturbo intenzionale</b><p>Non seguire gli altri per provocarli, bloccarli, spingerli o impedire loro di svolgere il proprio ruolo.</p></div></div><div class="rule-item"><span class="rule-number">14</span><div><b>Comunicazione in gioco</b><p>Usa la chat e la voce in modo pertinente. Evita urla, spam, insulti e comunicazioni OOC durante una scena IC.</p></div></div><div class="rule-item"><span class="rule-number">15</span><div><b>Incidenti e ferite</b><p>Dopo un incidente o un intervento violento, interpreta le conseguenze in modo coerente. Non riprendere immediatamente come se nulla fosse accaduto.</p></div></div><div class="rule-item"><span class="rule-number">16</span><div><b>Richiesta di soccorso</b><p>Le richieste di assistenza devono essere credibili e non devono essere inviate ripetutamente per attirare giocatori o creare caos.</p></div></div><div class="rule-item"><span class="rule-number">17</span><div><b>Non interrompere gli interventi</b><p>Non ostacolare volontariamente un intervento di emergenza, un soccorso o una scena organizzata.</p></div></div><div class="rule-item"><span class="rule-number">18</span><div><b>Fine della scena</b><p>Quando una scena è conclusa, non riaprirla per vendetta o per continuare una discussione. Per contestazioni usa i canali di assistenza.</p></div></div><div class="rule-item"><span class="rule-number">19</span><div><b>Disconnessioni</b><p>Non uscire intenzionalmente dalla partita per evitare le conseguenze di una scena. Se perdi la connessione, informa lo staff quando possibile.</p></div></div><div class="rule-item"><span class="rule-number">20</span><div><b>Stream sniping</b><p>Non seguire live o registrazioni per ottenere informazioni sulla posizione o sulle azioni di altri giocatori.</p></div></div><div class="rule-item"><span class="rule-number">21</span><div><b>Registrazioni e prove</b><p>Le registrazioni possono essere utilizzate per segnalare violazioni. Non alterare clip, screenshot o messaggi per ingannare lo staff.</p></div></div></div></details><details class="rule-group"><summary>03. Polizia e sicurezza pubblica</summary><div class="rule-list"><div class="rule-item"><span class="rule-number">22</span><div><b>Ruolo della Polizia</b><p>Chi interpreta un agente deve mantenere professionalità, correttezza e coerenza con il servizio. Non usare il ruolo per intimidire o disturbare.</p></div></div><div class="rule-item"><span class="rule-number">23</span><div><b>Controlli e fermi</b><p>I controlli devono avere un contesto di gioco ragionevole. Evita fermi casuali ripetuti o condotte create soltanto per provocare.</p></div></div><div class="rule-item"><span class="rule-number">24</span><div><b>Uso proporzionato della forza</b><p>Non ricorrere ad arresti, inseguimenti o uso della forza senza una ragione coerente con la scena e con le possibilità del gioco.</p></div></div><div class="rule-item"><span class="rule-number">25</span><div><b>Inseguimenti</b><p>Durante un inseguimento guida con attenzione e non usare collisioni volontarie o manovre scorrette per danneggiare gli altri.</p></div></div><div class="rule-item"><span class="rule-number">26</span><div><b>Abuso di autorità</b><p>È vietato sfruttare il ruolo, i privilegi o le informazioni di servizio per vantaggi personali o per favorire amici.</p></div></div><div class="rule-item"><span class="rule-number">27</span><div><b>Collaborazione tra unità</b><p>Rispetta le comunicazioni e il coordinamento tra le unità. Non sovrapporsi volontariamente agli altri operatori per creare confusione.</p></div></div></div></details><details class="rule-group"><summary>04. Soccorso sanitario e Vigili del Fuoco</summary><div class="rule-list"><div class="rule-item"><span class="rule-number">28</span><div><b>Ruolo dei soccorritori</b><p>EMS e Vigili del Fuoco devono comportarsi con professionalità e mantenere il focus sul soccorso e sulla sicurezza.</p></div></div><div class="rule-item"><span class="rule-number">29</span><div><b>Priorità ai feriti</b><p>Non ignorare deliberatamente persone coinvolte in un incidente per favorire amici o gruppi. Mantieni un comportamento imparziale.</p></div></div><div class="rule-item"><span class="rule-number">30</span><div><b>Interventi credibili</b><p>Non inventare emergenze continue o richieste false per attirare le unità di soccorso.</p></div></div><div class="rule-item"><span class="rule-number">31</span><div><b>Sicurezza della scena</b><p>Lascia spazio ai mezzi di emergenza e non ostacolare accessi, vie di fuga o aree di intervento.</p></div></div><div class="rule-item"><span class="rule-number">32</span><div><b>Cooperazione tra servizi</b><p>Polizia, sanitari e Vigili del Fuoco devono collaborare in modo ordinato, senza sabotare il lavoro degli altri reparti.</p></div></div><div class="rule-item"><span class="rule-number">33</span><div><b>Nessun abuso del ruolo</b><p>Non utilizzare ambulanze, autopompe, attrezzature o privilegi di servizio per gare, scherzi o attività estranee al ruolo.</p></div></div></div></details><details class="rule-group"><summary>05. Cittadini, veicoli e circolazione</summary><div class="rule-list"><div class="rule-item"><span class="rule-number">34</span><div><b>Guida responsabile</b><p>Guida in modo compatibile con il contesto. Evita speronamenti, tamponamenti volontari, guida molesta e manovre create per disturbare.</p></div></div><div class="rule-item"><span class="rule-number">35</span><div><b>Veicoli di emergenza</b><p>Non rubare, bloccare o utilizzare impropriamente i veicoli di Polizia, EMS o Vigili del Fuoco.</p></div></div><div class="rule-item"><span class="rule-number">36</span><div><b>Sirene e segnalazioni</b><p>Non abusare di sirene, lampeggianti o segnali di emergenza per attirare attenzione o disturbare la partita.</p></div></div><div class="rule-item"><span class="rule-number">37</span><div><b>Strade e accessi</b><p>Non bloccare intenzionalmente strade, incroci, ingressi di ospedali o aree operative.</p></div></div><div class="rule-item"><span class="rule-number">38</span><div><b>Uso dei veicoli in scena</b><p>I veicoli devono essere utilizzati in modo coerente con la scena. Non trasformare incidenti e inseguimenti in attività di disturbo.</p></div></div><div class="rule-item"><span class="rule-number">39</span><div><b>Impersonificazione</b><p>Non fingerti membro dello staff o responsabile ufficiale. Non imitare deliberatamente identità e comunicazioni di altri giocatori.</p></div></div></div></details><details class="rule-group"><summary>06. Fair play, sicurezza e strumenti</summary><div class="rule-list"><div class="rule-item"><span class="rule-number">40</span><div><b>Bug ed exploit</b><p>È vietato sfruttare bug, glitch o errori di gioco per ottenere vantaggi o rovinare l’esperienza altrui. Segnala i problemi allo staff.</p></div></div><div class="rule-item"><span class="rule-number">41</span><div><b>Cheat e software esterni</b><p>Non utilizzare cheat, script, macro abusive o strumenti non autorizzati che alterano il gioco o forniscono vantaggi ingiusti.</p></div></div><div class="rule-item"><span class="rule-number">42</span><div><b>Account e sicurezza</b><p>Non condividere password, codici di accesso o dati personali. Non chiedere credenziali ad altri utenti.</p></div></div><div class="rule-item"><span class="rule-number">43</span><div><b>Nessuna truffa</b><p>Sono vietati raggiri, furti di account, finte comunicazioni dello staff e richieste ingannevoli di oggetti o vantaggi.</p></div></div><div class="rule-item"><span class="rule-number">44</span><div><b>Segnalazioni corrette</b><p>Le segnalazioni devono essere veritiere e contenere informazioni utili. Non inventare accuse e non manipolare le prove.</p></div></div><div class="rule-item"><span class="rule-number">45</span><div><b>Rispetto delle decisioni</b><p>Le indicazioni dello staff durante eventi e scene vanno seguite. Le contestazioni si presentano in modo civile tramite ticket.</p></div></div><div class="rule-item"><span class="rule-number">46</span><div><b>Sanzioni</b><p>In base alla gravità e alla recidiva possono essere applicati richiami, esclusione dagli eventi, timeout, espulsione o ban dalla community.</p></div></div></div></details></div><p class="rules-foot">Il regolamento Roleplay si applica durante tutte le attività NEXUS RP su Emergency Hamburg. Le funzioni e i ruoli effettivamente disponibili dipendono dalle modalità del gioco e dagli eventi organizzati dalla community.</p></details>
+</div></section>
+
+<section class="section news-section" id="news"><div class="container"><div class="news-head reveal"><div><div class="section-tag">04 / NOTIZIE DALLA COMMUNITY</div><h2 class="section-title">NEXUS <span>WINTER.</span></h2><p class="section-desc">Il periodo più magico dell’anno è arrivato: preparati a vivere Emergency Hamburg in versione invernale insieme alla community.</p></div></div>
+ <div class="news-grid">
+  <article class="news-card reveal"><div class="news-card-top" style="background-image:url('https://devforum-uploads.s3.dualstack.us-east-2.amazonaws.com/uploads/original/5X/6/c/1/9/6c190afdec5541cff4dfcf228bc7bf69adadf0af.jpeg')"></div><div class="news-card-content"><div class="news-meta">SPECIALE INVERNO • EMERGENCY HAMBURG</div><h3>La città si veste d’inverno</h3><p>Strade innevate, pattugliamenti e nuove occasioni per organizzare scene e attività con gli amici.</p><a href="https://www.roblox.com/share?v=v2&code=5ihdm3h6imjqev" target="_blank" rel="noopener">ENTRA NEL GIOCO ↗</a></div></article>
+  <article class="news-card reveal"><div class="news-card-top" style="background-image:url('https://pbs.twimg.com/media/GjRj5XTWwAAMsY1.jpg')"></div><div class="news-card-content"><div class="news-meta">NEXUS RP • EVENTI</div><h3>Interventi in squadra</h3><p>Polizia, soccorritori e vigili del fuoco: coordina le unità e rendi ogni intervento una vera esperienza di gruppo.</p><a href="https://discord.gg/Z63Qre2XV2" target="_blank" rel="noopener">SEGUI GLI EVENTI ↗</a></div></article>
+  <article class="news-card reveal"><div class="news-card-top" style="background-image:url('https://static.beebom.com/wp-content/uploads/2024/05/Roblox-Emergency-Hamburg-cover.jpg')"></div><div class="news-card-content"><div class="news-meta">COMMUNITY • NEXUS RP</div><h3>Il Natale si vive insieme</h3><p>Entra nel Discord, conosci gli altri membri e resta aggiornato sulle iniziative della community.</p><a href="https://discord.gg/Z63Qre2XV2" target="_blank" rel="noopener">UNISCITI A NEXUS ↗</a></div></article>
+ </div><p class="news-status">Le immagini mostrano Emergency Hamburg. NEXUS RP è una community indipendente e non è affiliata agli sviluppatori del gioco o a Roblox.</p>
+ </div></section>
+
+<section class="section" id="entra">
+  <div class="container">
+    <div class="join-box reveal">
+      <div class="section-tag">05 / IL TUO PROSSIMO INVERNO INIZIA QUI</div>
+      <h2>IL NATALE TI <span class="gradient-text">ASPETTA.</span></h2>
+      <p>Unisciti al Discord NEXUS RP e raggiungici su Emergency Hamburg. La prossima pattuglia, il prossimo soccorso o la prossima avventura potrebbero iniziare con te.</p>
+      <div class="join-actions">
+        <a class="btn btn-primary" href="https://discord.gg/Z63Qre2XV2" target="_blank" rel="noopener">ENTRA NEL DISCORD ↗</a>
+        <a class="btn btn-outline" href="https://www.roblox.com/share?v=v2&code=5ihdm3h6imjqev" target="_blank" rel="noopener">GIOCA A EMERGENCY HAMBURG ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contatti">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-tag">06 / RESTIAMO IN CONTATTO</div>
+      <h2 class="section-title">TROVACI <span>ONLINE.</span></h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <span>💬</span><h3>DISCORD</h3><p>Community, assistenza, eventi e aggiornamenti.</p>
+        <a href="https://discord.gg/Z63Qre2XV2" target="_blank" rel="noopener">APRI DISCORD ↗</a>
+      </div>
+      <div class="contact-card reveal">
+        <span>🎮</span><h3>ROBLOX</h3><p>Entra direttamente nella città.</p>
+        <a href="https://www.roblox.com/share?v=v2&code=5ihdm3h6imjqev" target="_blank" rel="noopener">APRI EMERGENCY HAMBURG ↗</a>
+      </div>
+      <div class="contact-card reveal">
+        <span>❄️</span><h3>SPECIALE NATALE</h3><p>Vivi l’atmosfera invernale con NEXUS RP.</p>
+        <a href="#home">TORNA ALL’INIZIO ↑</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <div>
+      <a href="#home" class="logo"><img class="brand-logo footer-logo" src="assets/nexus-logo.webp" alt="Logo NEXUS RP"></a>
+      <p class="footer-copy">© <span id="year"></span> NEXUS RP. Tutti i diritti riservati.<br>Community indipendente dedicata a Emergency Hamburg su Roblox. Non affiliata a Roblox o agli sviluppatori del gioco.</p>
+    </div>
+    <div class="footer-links">
+      <a href="#regolamento">REGOLAMENTI</a>
+      <a href="https://discord.gg/Z63Qre2XV2" target="_blank" rel="noopener">DISCORD</a>
+      <a href="#home">TORNA SU ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* MENU MOBILE */
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+  menuToggle.textContent = navLinks.classList.contains("open") ? "✕" : "☰";
+});
+
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle.textContent = "☰";
+  });
+});
+
+/* ANIMAZIONI ALLO SCROLL */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+/* CAMBIO REGOLAMENTO */
+const tabs = document.querySelectorAll(".rule-tab");
+const panels = document.querySelectorAll(".rules-panel");
+
+tabs.forEach(tab => {
+  tab.addEventListener("click", () => {
+    tabs.forEach(item => item.classList.remove("active"));
+    tab.classList.add("active");
+
+    panels.forEach(panel => {
+      panel.hidden = panel.id !== tab.dataset.tab;
+    });
+  });
+});
+
+/* ANNO */
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* EFFETTO CURSORE DESKTOP */
+const glow = document.getElementById("cursorGlow");
+if (window.matchMedia("(pointer:fine)").matches) {
+  window.addEventListener("pointermove", e => {
+    glow.style.left = e.clientX + "px";
+    glow.style.top = e.clientY + "px";
+  });
+}
+
+/* NEXUS RP — interazioni e atmosfera invernale */
+const snowLayer = document.getElementById("snowfall");
+if (snowLayer) {
+  for (let i=0;i<42;i++) {
+    const flake=document.createElement("span");
+    flake.className="snowflake";
+    flake.textContent=i%5===0?"❄":"•";
+    flake.style.left=(Math.random()*100)+"%";
+    flake.style.animationDuration=(8+Math.random()*14)+"s";
+    flake.style.animationDelay=(-Math.random()*18)+"s";
+    flake.style.opacity=(.25+Math.random()*.65).toFixed(2);
+    flake.style.fontSize=(7+Math.random()*12)+"px";
+    snowLayer.appendChild(flake);
+  }
+}
+</script>
+</body>
+</html>
